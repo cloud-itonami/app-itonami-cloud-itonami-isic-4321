@@ -1,5 +1,3 @@
-export { energizeInstallation } from './actions/energizeInstallation.js';
-export { gateTaskByGovernor } from './actions/gateTaskByGovernor.js';
-export { proposeRoboticsTask } from './actions/proposeRoboticsTask.js';
-export { recordInspectionResult } from './actions/recordInspectionResult.js';
-export { verifyElectricianLicense } from './actions/verifyElectricianLicense.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

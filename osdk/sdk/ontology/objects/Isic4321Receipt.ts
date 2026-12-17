@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PermitRecord } from './PermitRecord.js';
-import type { InspectionRecord } from './InspectionRecord.js';
+import type { Isic4321SchemeEntry } from './Isic4321SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InstallationProject {
+export namespace Isic4321Receipt {
   export type PropertyKeys =
-    | 'budgetEstimate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'jurisdiction'
-    | 'projectName'
-    | 'siteAddress'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly inspections: InspectionRecord.ObjectSet;
-    readonly permit: $SingleLinkAccessor<PermitRecord>;
-    readonly permits: PermitRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4321SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetEstimate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly budgetEstimate: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,12 +58,6 @@ export namespace InstallationProject {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,33 +70,39 @@ export namespace InstallationProject {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Jurisdiction'
+     *   display name: 'ReceiptId'
      */
-    readonly jurisdiction: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProjectName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly projectName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteAddress'
+     *   display name: 'RootCid'
      */
-    readonly siteAddress: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SchemeEntryId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,38 +115,44 @@ export namespace InstallationProject {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InstallationProject, InstallationProject.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4321Receipt, Isic4321Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstallationProject.Props = keyof InstallationProject.Props,
-  > = $Osdk.Instance<InstallationProject, OPTIONS, K>;
+    K extends keyof Isic4321Receipt.Props = keyof Isic4321Receipt.Props,
+  > = $Osdk.Instance<Isic4321Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstallationProject.Props = keyof InstallationProject.Props,
+    K extends keyof Isic4321Receipt.Props = keyof Isic4321Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InstallationProject extends $ObjectTypeDefinition {
+export interface Isic4321Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InstallationProject';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4321Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InstallationProject.ObjectSet;
-    props: InstallationProject.Props;
-    linksType: InstallationProject.Links;
-    strictProps: InstallationProject.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InstallationProject';
-    description: 'A scoped electrical installation project covering conduit, cable, panel, or system work in a building or structure.';
-    displayName: 'Installation Project';
+    objectSet: Isic4321Receipt.ObjectSet;
+    props: Isic4321Receipt.Props;
+    linksType: Isic4321Receipt.Links;
+    strictProps: Isic4321Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4321Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4321.';
+    displayName: 'ISIC-4321 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -156,26 +160,24 @@ export interface InstallationProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspections: $ObjectMetadata.Link<InspectionRecord, true>;
-      permit: $ObjectMetadata.Link<PermitRecord, false>;
-      permits: $ObjectMetadata.Link<PermitRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4321SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetEstimate'
+       *   display name: 'CanonicalTargetId'
        */
-      budgetEstimate: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +193,6 @@ export interface InstallationProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,33 +205,39 @@ export interface InstallationProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Jurisdiction'
+       *   display name: 'ReceiptId'
        */
-      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectName'
+       *   display name: 'RepositoryAnchorId'
        */
-      projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteAddress'
+       *   display name: 'RootCid'
        */
-      siteAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SchemeEntryId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -248,22 +250,28 @@ export interface InstallationProject extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InstallationProject';
+    rid: 'ri.Isic4321Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InstallationProject = {
+export const Isic4321Receipt = {
   type: 'object',
-  apiName: 'InstallationProject',
+  apiName: 'Isic4321Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InstallationProject',
+    rid: 'ri.Isic4321Receipt',
   },
-} satisfies InstallationProject & { internalDoNotUseMetadata: { rid: string } } as InstallationProject;
+} satisfies Isic4321Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4321Receipt;
