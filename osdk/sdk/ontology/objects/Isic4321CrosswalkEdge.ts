@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RoboticsTask } from './RoboticsTask.js';
+import type { Isic4321ConceptNode } from './Isic4321ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LegalBasisEntry {
+export namespace Isic4321CrosswalkEdge {
   export type PropertyKeys =
-    | 'basisCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSafetyCritical'
-    | 'jurisdictionCode'
-    | 'lastVerifiedAt'
-    | 'officialSourceUrl'
-    | 'title'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingTask: $SingleLinkAccessor<RoboticsTask>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4321ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BasisCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly basisCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace LegalBasisEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace LegalBasisEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsSafetyCritical'
+     *   display name: 'MappingRelation'
      */
-    readonly isSafetyCritical: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastVerifiedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfficialSourceUrl'
+     *   display name: 'TargetConceptCode'
      */
-    readonly officialSourceUrl: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace LegalBasisEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LegalBasisEntry, LegalBasisEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4321CrosswalkEdge, Isic4321CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LegalBasisEntry.Props = keyof LegalBasisEntry.Props,
-  > = $Osdk.Instance<LegalBasisEntry, OPTIONS, K>;
+    K extends keyof Isic4321CrosswalkEdge.Props = keyof Isic4321CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4321CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LegalBasisEntry.Props = keyof LegalBasisEntry.Props,
+    K extends keyof Isic4321CrosswalkEdge.Props = keyof Isic4321CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LegalBasisEntry extends $ObjectTypeDefinition {
+export interface Isic4321CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LegalBasisEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4321CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LegalBasisEntry.ObjectSet;
-    props: LegalBasisEntry.Props;
-    linksType: LegalBasisEntry.Links;
-    strictProps: LegalBasisEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LegalBasisEntry';
-    description: 'A catalog entry from the per-jurisdiction legal basis catalog governing electrical trade operations.';
-    displayName: 'Legal Basis Entry';
+    objectSet: Isic4321CrosswalkEdge.ObjectSet;
+    props: Isic4321CrosswalkEdge.Props;
+    linksType: Isic4321CrosswalkEdge.Links;
+    strictProps: Isic4321CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4321CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4321 concepts to external registries.';
+    displayName: 'ISIC-4321 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface LegalBasisEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingTask: $ObjectMetadata.Link<RoboticsTask, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4321ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BasisCode'
+       *   display name: 'CanonicalTargetId'
        */
-      basisCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface LegalBasisEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface LegalBasisEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSafetyCritical'
+       *   display name: 'MappingRelation'
        */
-      isSafetyCritical: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastVerifiedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfficialSourceUrl'
+       *   display name: 'TargetConceptCode'
        */
-      officialSourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'TargetSchemeCode'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface LegalBasisEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LegalBasisEntry';
+    rid: 'ri.Isic4321CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LegalBasisEntry = {
+export const Isic4321CrosswalkEdge = {
   type: 'object',
-  apiName: 'LegalBasisEntry',
+  apiName: 'Isic4321CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LegalBasisEntry',
+    rid: 'ri.Isic4321CrosswalkEdge',
   },
-} satisfies LegalBasisEntry & { internalDoNotUseMetadata: { rid: string } } as LegalBasisEntry;
+} satisfies Isic4321CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4321CrosswalkEdge;
